@@ -356,3 +356,77 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("sdmWhatsAppForm");
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        // Get Form Details
+
+        const name = document.getElementById("sdmName").value.trim();
+
+        const phone = document.getElementById("sdmPhone").value.trim();
+
+        const location = document.getElementById("sdmLocation").value.trim();
+
+        const service = document.getElementById("sdmService").value;
+
+        const property = document.getElementById("sdmProperty").value;
+
+        const requirements = document.getElementById("sdmMessage").value.trim();
+
+        const status = document.getElementById("sdmFormStatus");
+
+
+        // WhatsApp Business Number
+
+        const whatsappNumber = "917760055265";
+
+
+        // WhatsApp Message
+
+        const message =
+`Hello SDM Safety Nets and Invisible Grills,
+
+I would like to enquire about your services.
+
+*CUSTOMER ENQUIRY*
+
+*Full Name:* ${name}
+*Phone Number:* +91 ${phone}
+*Location:* ${location}
+*Required Service:* ${service}
+*Property Type:* ${property || "Not specified"}
+*Requirements:* ${requirements || "Not specified"}
+
+Please provide me with the best quotation and installation details.
+
+Thank you!`;
+
+
+        // Generate WhatsApp URL
+
+        const whatsappURL =
+            "https://wa.me/" + whatsappNumber +
+            "?text=" + encodeURIComponent(message);
+
+
+        // Display Status Message
+
+        status.textContent = "Redirecting you to WhatsApp...";
+
+        status.style.color = "#128c7e";
+
+
+        // Redirect to WhatsApp
+
+        window.location.href = whatsappURL;
+
+    });
+
+});
